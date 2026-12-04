@@ -38,6 +38,11 @@
     <PackageVersion Include="Mocha.Transport.Postgres" Version="16.7.3" />
     <PackageVersion Include="Mocha.Transport.RabbitMQ" Version="16.7.3" />
   </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'TransactionalOutbox'">
+    <PackageVersion Update="Mocha.Analyzers" Version="16.8.0" />
+    <PackageVersion Update="Mocha.EntityFrameworkCore.Postgres" Version="16.8.0" />
+    <PackageVersion Update="Mocha.Transport.RabbitMQ" Version="16.8.0" />
+  </ItemGroup>
   <ItemGroup Label="MigrateFromBrighter">
     <PackageVersion Include="Npgsql" Version="10.0.3" Condition="$(MSBuildProjectName.StartsWith('MigrateFromBrighter.'))" />
     <PackageVersion Include="Paramore.Brighter" Version="10.8.1" />

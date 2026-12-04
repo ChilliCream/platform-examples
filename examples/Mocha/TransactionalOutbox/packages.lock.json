@@ -1,0 +1,183 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "Mocha.Analyzers": {
+        "type": "Direct",
+        "requested": "[16.8.0, )",
+        "resolved": "16.8.0",
+        "contentHash": "fTFuITMhQWdvVM5GLQwLYz1/xO6GOtAzDJoNBYEniqopcBzl5nZss6WVxx+XcR5tx3MWNDuBR+kEONCsnetgXA=="
+      },
+      "Mocha.EntityFrameworkCore.Postgres": {
+        "type": "Direct",
+        "requested": "[16.8.0, )",
+        "resolved": "16.8.0",
+        "contentHash": "Qptzh1N/SMBD8ki6C8eLznIfXj7ffdd88jo12KvIx0hYq6HZvl+zwJCELkQ92VHJDWbGnuwmjuqZqCKqPRJRqQ==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "11.0.0",
+          "Mocha": "16.8.0",
+          "Mocha.EntityFrameworkCore": "16.8.0",
+          "Mocha.Inbox": "16.8.0",
+          "Mocha.Outbox": "16.8.0",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "11.0.0"
+        }
+      },
+      "Mocha.Transport.RabbitMQ": {
+        "type": "Direct",
+        "requested": "[16.8.0, )",
+        "resolved": "16.8.0",
+        "contentHash": "FBqqGaZ4cr0qSiFmu2b6SXusvrzYnMcVwAO8+l1DYBcAqGuH3x/rG3/MqGUg99FLFP3OmBBua+tCd9uY57te2A==",
+        "dependencies": {
+          "Mocha": "16.8.0",
+          "Mocha.Abstractions": "16.8.0",
+          "RabbitMQ.Client": "7.2.2",
+          "System.IO.Hashing": "11.0.0"
+        }
+      },
+      "Microsoft.EntityFrameworkCore": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "1zGKYhZMHG9gIfC89cC2QKM6DpNotDglm+UzYEV9dAWyLwJI8kLx+yfjAQVpC83iUzvr9y+1HJ0HZ8cOaosBXA==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Abstractions": "[11.0.0, 12.0.0-a)",
+          "Microsoft.EntityFrameworkCore.Analyzers": "[11.0.0, 12.0.0-a)"
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Abstractions": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "iL0D3Dohk6bNYIHSM3VhvDXrJ+WXs7yMBVv+4L1ozxbsDmohG0T3ogd0mLgWBofu49BHGOgfFKgSGLsOirsjoQ=="
+      },
+      "Microsoft.EntityFrameworkCore.Analyzers": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "R7QxcmtQLP5np732En6eyzv2DjKevbrRxUUY9jPRQwuLzOSbyDowE5l0KyqdEEySvdHbrdRILg99FlaJTwcPbQ=="
+      },
+      "Microsoft.EntityFrameworkCore.Relational": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "yGS+J269mYUl8V17rHWaeFDySoUnGdiugIzszlNZr0F2+JirFatQyw2s2He92wyYIuy/Y3Yv3QLdq/HdTSj7cA==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "[11.0.0, 12.0.0-a)"
+        }
+      },
+      "Mocha.EntityFrameworkCore": {
+        "type": "Transitive",
+        "resolved": "16.8.0",
+        "contentHash": "XtQSTpOmTI8LjvfQlnbZX9gJNrMALU8LzJPr3sbbb/tRvZzP+Rr1tsiMhSIwEptrq4JRFmSznS0Pp1qhvw5V4g==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "11.0.0",
+          "Microsoft.EntityFrameworkCore.Relational": "11.0.0",
+          "Mocha": "16.8.0",
+          "Mocha.Abstractions": "16.8.0",
+          "Mocha.Mediator": "16.8.0",
+          "Mocha.Outbox": "16.8.0"
+        }
+      },
+      "Mocha.Inbox": {
+        "type": "Transitive",
+        "resolved": "16.8.0",
+        "contentHash": "PmoaTHkQDDFUcYYZ2BRmqWyhRa4xFpgoulz71euKLejGLgySHzUyblVMxoAexC5zFVT9P5jldUHseQtCJN8MjQ==",
+        "dependencies": {
+          "Mocha": "16.8.0"
+        }
+      },
+      "Mocha.Mediator.Abstractions": {
+        "type": "Transitive",
+        "resolved": "16.8.0",
+        "contentHash": "rCxQzI4rX1BG+m3ynN34bm7RjMTQiQ9amWeNHucltUpfXe03NKJmCfikXZABNqLAg/hdyBXV3RtB9E3I/T04KQ=="
+      },
+      "Mocha.Outbox": {
+        "type": "Transitive",
+        "resolved": "16.8.0",
+        "contentHash": "uDngICQ50pTRNbrinUlNwXFb8TVM/Uh5Jqp7YZF4pLDLqoLSGVR+rOZBWatnN4oS9VH//YKBMW05lqrh9/JTow==",
+        "dependencies": {
+          "Mocha": "16.8.0",
+          "Mocha.Threading": "16.8.0"
+        }
+      },
+      "Mocha.Threading": {
+        "type": "Transitive",
+        "resolved": "16.8.0",
+        "contentHash": "5jHAANh9wQNkJTRYNWxFKaGL3ak1tmPEwD52x5v6hyl9FjaZoCv2deG4+xySdr17Dq0g9kc7JmOYAcA3rDXxEQ=="
+      },
+      "Mocha.Utilities": {
+        "type": "Transitive",
+        "resolved": "16.8.0",
+        "contentHash": "cmnIqkIibntJtQfNa7KFlFIIv2MVBZbdTox2M0TTp4BCrfmQnfm1mTYRS3iN40Tyz94UjDMRak7t0etBHNhgRw==",
+        "dependencies": {
+          "Mocha.Abstractions": "16.8.0"
+        }
+      },
+      "Npgsql": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "ozQ8GJcEAiW6XSKz2RUpdJDvM4l380BdHx/MRB7QJHL2cTH/0js7f/cisCaYMrZvVUj4/HIW80UjXxI+ikQQzQ=="
+      },
+      "Npgsql.EntityFrameworkCore.PostgreSQL": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "qis2Q6aRq8AeHhDBqrXialkhpvCS3PgRk3pZFqE4bDFpXa0wFD51pGK95g/9wbZAS2vEJECYR0Txzt+KpfXf4w==",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "[11.0.0, 12.0.0)",
+          "Microsoft.EntityFrameworkCore.Relational": "[11.0.0, 12.0.0)",
+          "Npgsql": "11.0.0"
+        }
+      },
+      "Polly": {
+        "type": "Transitive",
+        "resolved": "8.6.5",
+        "contentHash": "VqtW2ZE/ALvQMAH1cQY3qZ2cF2OXa3oe/HKMdOv6Q02HCoEW0rsFNfcBONXlHBe1TnjWW1vdRxBEkPeq0/2FHA==",
+        "dependencies": {
+          "Polly.Core": "8.6.5"
+        }
+      },
+      "Polly.Core": {
+        "type": "Transitive",
+        "resolved": "8.6.5",
+        "contentHash": "t+sUVrIwvo7UmsgHGgOG9F0GDZSRIm47u2ylH17Gvcv1q5hNEwgD5GoBlFyc0kh/pebmPyrAgvGsR/65ZBaXlg=="
+      },
+      "RabbitMQ.Client": {
+        "type": "Transitive",
+        "resolved": "7.2.2",
+        "contentHash": "k4b6RnTXpLbsF96V93ooNYxgPMnoA2tEm24B6AXNJr1mG8wwNYdA1XJtgU66L5xqeGyveS7SJriRzlX3cbqQNA=="
+      },
+      "System.IO.Hashing": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+      },
+      "Mocha": {
+        "type": "CentralTransitive",
+        "requested": "[16.7.3, )",
+        "resolved": "16.8.0",
+        "contentHash": "wB2nj1KVmwqLQSPeVhve7yuLvhue71Rx0E6/0RFQjtRAExtT32DCIjPUepYWzj81kM7P1g0wZynnRpMPoa7/nw==",
+        "dependencies": {
+          "Mocha.Abstractions": "16.8.0",
+          "Mocha.Threading": "16.8.0",
+          "Mocha.Utilities": "16.8.0",
+          "Npgsql": "8.0.7",
+          "Polly": "8.6.5",
+          "System.IO.Hashing": "11.0.0"
+        }
+      },
+      "Mocha.Abstractions": {
+        "type": "CentralTransitive",
+        "requested": "[16.7.3, )",
+        "resolved": "16.8.0",
+        "contentHash": "1w7waV9BkufsCe9QfmSUuxcf9oHgKyJyCxOpXYcuEI0S6597H/1mxrKzkACvZNw6BqvvSCFF5K/yAWwkXzWJRQ=="
+      },
+      "Mocha.Mediator": {
+        "type": "CentralTransitive",
+        "requested": "[16.7.3, )",
+        "resolved": "16.8.0",
+        "contentHash": "nN2aq38wWC66bM0kOUyKb5nUzvXi+sXV694LSiHkbW0Dx2dO2fMvVv60FNSQ3W5lJNzM2MCngPaPY0cdQ90Eqg==",
+        "dependencies": {
+          "Mocha.Abstractions": "16.8.0",
+          "Mocha.Mediator.Abstractions": "16.8.0",
+          "Mocha.Utilities": "16.8.0"
+        }
+      }
+    }
+  }
+}

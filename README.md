@@ -22,6 +22,7 @@ examples/Mocha/Demo/
 examples/Mocha/PostgresTransport/
 examples/Mocha/AotExample/
 examples/Mocha/ExceptionPolicies/
+examples/Mocha/TransactionalOutbox/
 examples/HotChocolate/DataLoaderExplained/
 examples/HotChocolate/GreenDonutData/
 examples/HotChocolate/LayeredDataLoader/
