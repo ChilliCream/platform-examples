@@ -91,4 +91,7 @@
     <Project Path="PostgresTransport/PostgresTransport.ServiceDefaults/PostgresTransport.ServiceDefaults.csproj" />
     <Project Path="PostgresTransport/PostgresTransport.ShippingService/PostgresTransport.ShippingService.csproj" />
   </Folder>
+  <Folder Name="/TransactionalOutbox/">
+    <Project Path="TransactionalOutbox/TransactionalOutbox.csproj" />
+  </Folder>
 </Solution>
