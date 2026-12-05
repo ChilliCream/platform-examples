@@ -1,70 +1,56 @@
 # Transactional outbox and inbox with Postgres
 
-Checkout saves an order for one lamp and sends `ReserveStock` to inventory.
-The two services use separate Postgres databases and exchange the command over
-RabbitMQ. Run each step yourself to see what was saved before each crash.
+Checkout saves an order for one lamp and sends `ReserveStock` to inventory over
+RabbitMQ. Each service has its own Postgres database. Checkout stores the
+command in an outbox, and inventory records every message it processes in an
+inbox. The tests crash both services at the points where a message can get
+lost or processed twice, and check what ends up in the databases and the queue.
 
-Run the commands from this directory with Docker Compose and the .NET SDK from
-the repository’s `global.json`.
+## Run the tests
 
-## Start Postgres and RabbitMQ
-
-```bash
-docker compose up -d --wait
-dotnet run -- init
-```
-
-The `init` command creates both databases and seeds ten lamps. The checkout
-commands below exit deliberately with code 42.
-
-## Inspect checkout after a crash
+You need Docker and the .NET SDK from the repository's `global.json`.
 
 ```bash
-dotnet run -- checkout-without-outbox
-dotnet run -- status
+dotnet test --project TransactionalOutbox.Tests
 ```
 
-Expect one order, zero pending commands, and ten lamps. Run another checkout,
-this time with the outbox enabled.
+The tests start Postgres and RabbitMQ with Testcontainers. Every test gets its
+own databases and its own RabbitMQ virtual host, starting with ten lamps in
+stock.
 
-```bash
-dotnet run -- checkout-unit-of-work
-dotnet run -- status
-```
+## The code
 
-Expect two orders and one pending command. To use an explicit transaction
-instead, run `checkout-explicit` in place of `checkout-unit-of-work`.
+`TransactionalOutbox.Shop` holds both services:
 
-## Recover and redeliver the command
+- [`Orders/Checkout.cs`](TransactionalOutbox.Shop/Orders/Checkout.cs) saves the
+  order and stores the command in two ways: staged on the EF Core context, or
+  sent while an explicit transaction is open.
+- [`Orders/OrderServiceCollectionExtensions.cs`](TransactionalOutbox.Shop/Orders/OrderServiceCollectionExtensions.cs)
+  routes `ReserveStock` to the `stock-reservations` queue through the Postgres
+  outbox.
+- [`Inventory/ReserveStockHandler.cs`](TransactionalOutbox.Shop/Inventory/ReserveStockHandler.cs)
+  reserves the lamp and lowers the stock.
+- [`Inventory/InventoryServiceCollectionExtensions.cs`](TransactionalOutbox.Shop/Inventory/InventoryServiceCollectionExtensions.cs)
+  runs the handler in a transaction that also writes the inbox record.
 
-In one terminal, start inventory with the crash after its commit enabled.
+## The tests
 
-```bash
-dotnet run -- inventory-crash
-```
+[`CheckoutTests`](TransactionalOutbox.Tests/CheckoutTests.cs) run with both
+checkout patterns:
 
-Once inventory is running, start the outbox worker in a second terminal.
+| Test | What happens | Result |
+| --- | --- | --- |
+| `PlaceOrder_Should_ReserveOneLamp_When_NothingFails` | Both services run. | One reservation, nine lamps. |
+| `PlaceOrder_Should_KeepCommandInOutbox_When_OrderServiceCrashesAfterCommit` | Checkout commits, and the order service crashes before its outbox worker sends the command. | The order and one outbox message, nothing in the queue. |
+| `OutboxWorker_Should_SendCommand_When_OrderServiceRestartsAfterCrash` | The order service starts again. | The outbox is empty, and the command waits in the queue. |
 
-```bash
-dotnet run -- outbox-worker
-```
+[`InventoryTests`](TransactionalOutbox.Tests/InventoryTests.cs):
 
-The worker sends the pending command. Inventory reserves a lamp and exits
-before acknowledging the delivery. In the first terminal, restart inventory.
+| Test | What happens | Result |
+| --- | --- | --- |
+| `ReserveStock_Should_SkipRedelivery_When_InventoryCrashesAfterCommit` | Inventory commits the reservation and crashes before acknowledging the command. RabbitMQ delivers it again after the restart. | The inbox skips the redelivery: one reservation, nine lamps. |
+| `ReserveStock_Should_ReserveOnRedelivery_When_InventoryCrashesBeforeCommit` | Inventory crashes before it commits, so the reservation and the inbox record roll back. | The redelivery reserves the lamp: one reservation, nine lamps. |
 
-```bash
-dotnet run -- inventory
-```
-
-Wait for the log entry showing that the inbox skipped the command. Run
-`dotnet run -- status` in a separate terminal to see zero pending commands,
-one inbox claim, one reservation, and nine lamps.
-
-## Clean up
-
-Stop both running services with Ctrl+C, then remove the sample’s containers
-and stored data.
-
-```bash
-docker compose down --volumes
-```
+A crash in these tests ends the service without a graceful shutdown. Open
+transactions roll back, and RabbitMQ requeues every command the service has not
+acknowledged.

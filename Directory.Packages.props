@@ -38,10 +38,13 @@
     <PackageVersion Include="Mocha.Transport.Postgres" Version="16.7.3" />
     <PackageVersion Include="Mocha.Transport.RabbitMQ" Version="16.7.3" />
   </ItemGroup>
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'TransactionalOutbox'">
+  <ItemGroup Label="TransactionalOutbox" Condition="$(MSBuildProjectName.StartsWith('TransactionalOutbox.'))">
     <PackageVersion Update="Mocha.Analyzers" Version="16.8.0" />
     <PackageVersion Update="Mocha.EntityFrameworkCore.Postgres" Version="16.8.0" />
     <PackageVersion Update="Mocha.Transport.RabbitMQ" Version="16.8.0" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.RabbitMq" Version="4.17.0" />
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4" />
   </ItemGroup>
   <ItemGroup Label="MigrateFromBrighter">
     <PackageVersion Include="Npgsql" Version="10.0.3" Condition="$(MSBuildProjectName.StartsWith('MigrateFromBrighter.'))" />
